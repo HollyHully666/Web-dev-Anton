@@ -1,72 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
 const projects = [
   {
     id: 1,
-    title: 'Лендинг для онлайн-школы',
-    category: 'landing',
-    description: 'Увеличили конверсию на 340%. Страница захвата с формой записи и автоматизацией.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-purple-500 to-pink-500',
-    results: ['+340% конверсия', '7 дней разработки', 'Полная автоматизация'],
-    url: null,
-  },
-  {
-    id: 2,
-    title: 'Сайт-визитка для студии дизайна',
-    category: 'visiting',
-    description: 'Премиум дизайн с интерактивным портфолио. Показывает работы в лучшем свете.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-blue-500 to-cyan-500',
-    results: ['Премиум дизайн', 'Интерактивное портфолио', 'Быстрая загрузка'],
-    url: null,
-  },
-  {
-    id: 3,
-    title: 'Лендинг для фитнес-клуба',
-    category: 'landing',
-    description: 'Яркий дизайн, онлайн-запись, интеграция с календарем. Конверсия выросла в 5 раз.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-green-500 to-emerald-500',
-    results: ['x5 конверсия', 'Онлайн-запись', 'Интеграция с CRM'],
-    url: null,
-  },
-  {
-    id: 4,
-    title: 'Сайт для юридической компании',
-    category: 'visiting',
-    description: 'Профессиональный дизайн, удобная навигация, доверительный стиль.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-orange-500 to-red-500',
-    results: ['Профессиональный стиль', 'Удобная навигация', 'SEO-оптимизация'],
-    url: null,
-  },
-  {
-    id: 5,
-    title: 'Лендинг для курсов',
-    category: 'landing',
-    description: 'Продающая страница с тарифами, отзывами и формой оплаты. Высокая конверсия.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-indigo-500 to-purple-500',
-    results: ['Высокая конверсия', 'Интеграция оплаты', 'A/B тестирование'],
-    url: null,
-  },
-  {
-    id: 6,
-    title: 'Сайт для кафе',
-    category: 'visiting',
-    description: 'Меню онлайн, бронирование столиков, интеграция с доставкой.',
-    image: '/api/placeholder/600/400',
-    gradient: 'from-pink-500 to-rose-500',
-    results: ['Онлайн-меню', 'Бронирование', 'Интеграция доставки'],
-    url: null,
-  },
-  {
-    id: 7,
     title: 'Установка кондиционеров в Ставрополе',
     category: 'landing',
     description: 'Лендинг для компании по установке и обслуживанию кондиционеров. Современный дизайн, удобная форма заявки.',
@@ -78,11 +17,6 @@ const projects = [
 ];
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState('all');
-
-  const filteredProjects = filter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
 
   return (
     <section id="портфолио" className="relative py-32 overflow-hidden">
@@ -109,29 +43,10 @@ export default function Portfolio() {
           <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-12">
             Каждый проект — это не просто сайт. Это инструмент, который приносит результат.
           </p>
-
-          {/* Filter */}
-          <div className="flex justify-center gap-4 flex-wrap">
-            {['all', 'landing', 'visiting'].map((cat) => (
-              <motion.button
-                key={cat}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setFilter(cat)}
-                className={`px-6 py-2 rounded-full font-semibold transition-all ${
-                  filter === cat
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
-                    : 'glass-effect text-gray-400 hover:text-white'
-                }`}
-              >
-                {cat === 'all' ? 'Все работы' : cat === 'landing' ? 'Лендинги' : 'Сайты-визитки'}
-              </motion.button>
-            ))}
-          </div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, i) => (
+          {projects.map((project, i) => (
             <motion.a
               key={project.id}
               href={project.url || '#'}
