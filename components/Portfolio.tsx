@@ -13,6 +13,7 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-purple-500 to-pink-500',
     results: ['+340% конверсия', '7 дней разработки', 'Полная автоматизация'],
+    url: null,
   },
   {
     id: 2,
@@ -22,6 +23,7 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-blue-500 to-cyan-500',
     results: ['Премиум дизайн', 'Интерактивное портфолио', 'Быстрая загрузка'],
+    url: null,
   },
   {
     id: 3,
@@ -31,6 +33,7 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-green-500 to-emerald-500',
     results: ['x5 конверсия', 'Онлайн-запись', 'Интеграция с CRM'],
+    url: null,
   },
   {
     id: 4,
@@ -40,6 +43,7 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-orange-500 to-red-500',
     results: ['Профессиональный стиль', 'Удобная навигация', 'SEO-оптимизация'],
+    url: null,
   },
   {
     id: 5,
@@ -49,6 +53,7 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-indigo-500 to-purple-500',
     results: ['Высокая конверсия', 'Интеграция оплаты', 'A/B тестирование'],
+    url: null,
   },
   {
     id: 6,
@@ -58,6 +63,17 @@ const projects = [
     image: '/api/placeholder/600/400',
     gradient: 'from-pink-500 to-rose-500',
     results: ['Онлайн-меню', 'Бронирование', 'Интеграция доставки'],
+    url: null,
+  },
+  {
+    id: 7,
+    title: 'Установка кондиционеров в Ставрополе',
+    category: 'landing',
+    description: 'Лендинг для компании по установке и обслуживанию кондиционеров. Современный дизайн, удобная форма заявки.',
+    image: '/api/placeholder/600/400',
+    gradient: 'from-cyan-500 to-blue-500',
+    results: ['Адаптивный дизайн', 'Форма заявки', 'SEO-оптимизация'],
+    url: 'https://stav-split.vercel.app/',
   },
 ];
 
@@ -116,14 +132,17 @@ export default function Portfolio() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project, i) => (
-            <motion.div
+            <motion.a
               key={project.id}
+              href={project.url || '#'}
+              target={project.url ? '_blank' : undefined}
+              rel={project.url ? 'noopener noreferrer' : undefined}
               initial={{ opacity: 0, y: 100 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
               whileHover={{ y: -10 }}
-              className="group relative glass-effect rounded-3xl overflow-hidden cursor-pointer"
+              className="group relative glass-effect rounded-3xl overflow-hidden cursor-pointer block"
             >
               <div className={`h-64 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all" />
@@ -164,7 +183,7 @@ export default function Portfolio() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>

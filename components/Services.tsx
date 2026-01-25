@@ -109,7 +109,7 @@ export default function Services() {
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid grid-cols-3 gap-8 max-w-3xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-3xl mx-auto"
         >
           {stats.map((stat, i) => (
             <motion.div
@@ -119,11 +119,11 @@ export default function Services() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, type: 'spring' }}
               whileHover={{ scale: 1.1 }}
-              className="text-center glass-effect p-6 rounded-2xl"
+              className="text-center glass-effect p-4 sm:p-6 rounded-2xl overflow-hidden"
             >
-              <stat.icon className="w-8 h-8 mx-auto mb-3 text-purple-400" />
-              <div className="text-3xl font-bold gradient-text mb-1">{stat.value}</div>
-              <div className="text-sm text-gray-400">{stat.label}</div>
+              <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 mx-auto mb-3 text-purple-400" />
+              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1 break-words whitespace-normal">{stat.value}</div>
+              <div className="text-xs sm:text-sm text-gray-400 break-words whitespace-normal leading-tight">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
