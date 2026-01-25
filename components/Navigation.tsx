@@ -29,7 +29,7 @@ export default function Navigation() {
           whileHover={{ scale: 1.05 }}
           className="text-2xl font-bold gradient-text"
         >
-          Portfolio
+          ANTON WEB DEV
         </motion.div>
         
         <div className="hidden md:flex items-center gap-8">
