@@ -14,6 +14,16 @@ const projects = [
     results: ['Адаптивный дизайн', 'Форма заявки', 'SEO-оптимизация'],
     url: 'https://stav-split.vercel.app/',
   },
+  {
+    id: 2,
+    title: 'Натяжные потолки в Краснодаре',
+    category: 'landing',
+    description: 'Лендинг для компании по установке натяжных потолков. Профессиональный дизайн, калькулятор стоимости, форма заявки.',
+    image: '/api/placeholder/600/400',
+    gradient: 'from-emerald-500 to-teal-500',
+    results: ['Адаптивный дизайн', 'Калькулятор стоимости', 'SEO-оптимизация'],
+    url: 'https://kuban-potolki.vercel.app/',
+  },
 ];
 
 export default function Portfolio() {
